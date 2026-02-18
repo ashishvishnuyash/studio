@@ -1,16 +1,16 @@
-
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
-import { Search, MapPin, Calendar as CalendarIcon, Filter, Heart } from "lucide-react";
+import { Search, MapPin, Calendar as CalendarIcon, Filter, Heart, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 const CATEGORIES = [
   { name: "Music", color: "bg-purple-500" },
@@ -23,51 +23,14 @@ const CATEGORIES = [
   { name: "Nightlife", color: "bg-indigo-900" },
 ];
 
-const EVENTS = [
-  {
-    id: "e1",
-    title: "Mountain Echoes Music Fest",
-    date: "Dec 15, 2024 • 18:00",
-    location: "Green Valley Arena, Shimla",
-    category: "Music",
-    price: "₹1500",
-    image: PlaceHolderImages.find(img => img.id === "event-1")?.imageUrl,
-    tag: "Happening Today"
-  },
-  {
-    id: "e2",
-    title: "Regional Food Carnival",
-    date: "Dec 16, 2024 • 11:00",
-    location: "City Square, Manali",
-    category: "Food & Dining",
-    price: "Free",
-    image: PlaceHolderImages.find(img => img.id === "event-2")?.imageUrl,
-    tag: "Happening Today"
-  },
-  {
-    id: "e3",
-    title: "Traditional Dance Showcase",
-    date: "Dec 20, 2024 • 17:00",
-    location: "Heritage Hall, Jaipur",
-    category: "Cultural",
-    price: "₹500",
-    image: PlaceHolderImages.find(img => img.id === "event-1")?.imageUrl,
-    tag: "This Weekend"
-  },
-  {
-    id: "e4",
-    title: "Sun-Kissed Yoga Session",
-    date: "Dec 21, 2024 • 06:30",
-    location: "Beach Road, Goa",
-    category: "Wellness",
-    price: "₹300",
-    image: PlaceHolderImages.find(img => img.id === "retreat-1")?.imageUrl,
-    tag: "This Weekend"
-  }
-];
-
 export default function EventsPage() {
-  const [activeTag, setActiveTag] = useState("Happening Today");
+  const firestore = useFirestore();
+
+  const eventsQuery = useMemoFirebase(() => {
+    return collection(firestore, "events");
+  }, [firestore]);
+
+  const { data: events, isLoading } = useCollection(eventsQuery);
 
   const sections = ["Happening Today", "This Weekend", "Upcoming Events", "Popular Near You"];
 
@@ -101,65 +64,76 @@ export default function EventsPage() {
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
 
-      {sections.map((section) => (
-        <section key={section}>
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold text-primary">{section}</h2>
-            <Button variant="ghost" size="sm" className="text-accent">View All</Button>
-          </div>
-          
-          <ScrollArea className="w-full">
-            <div className="flex gap-6 pb-6">
-              {EVENTS.filter(e => e.tag === section || section === "Popular Near You").map((event) => (
-                <Card key={event.id} className="min-w-[280px] md:min-w-[340px] overflow-hidden border-none shadow-md group">
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    <Image 
-                      src={event.image || ""} 
-                      alt={event.title} 
-                      fill 
-                      className="object-cover group-hover:scale-105 transition-transform duration-500" 
-                    />
-                    <div className="absolute top-3 right-3">
-                      <Button size="icon" variant="secondary" className="rounded-full bg-white/80 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Heart className="w-4 h-4 text-red-500" />
-                      </Button>
-                    </div>
-                    <Badge className={cn(
-                      "absolute top-3 left-3 text-white border-none",
-                      CATEGORIES.find(c => c.name === event.category)?.color
-                    )}>
-                      {event.category}
-                    </Badge>
-                  </div>
-                  <CardContent className="p-4">
-                    <h3 className="font-bold text-lg mb-2 line-clamp-1">{event.title}</h3>
-                    <div className="space-y-2 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-2">
-                        <CalendarIcon className="w-4 h-4 text-primary" />
-                        {event.date}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-primary" />
-                        <span className="truncate">{event.location}</span>
-                      </div>
-                    </div>
-                    <div className="mt-4 flex justify-between items-center">
-                      <span className={cn(
-                        "font-bold text-lg",
-                        event.price === "Free" ? "text-green-600" : "text-primary"
-                      )}>
-                        {event.price}
-                      </span>
-                      <Button size="sm" className="bg-accent text-white">Interested</Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+      {isLoading ? (
+        <div className="flex justify-center py-20">
+          <Loader2 className="w-10 h-10 animate-spin text-primary" />
+        </div>
+      ) : (
+        sections.map((section) => (
+          <section key={section}>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-primary">{section}</h2>
+              <Button variant="ghost" size="sm" className="text-accent">View All</Button>
             </div>
-            <ScrollBar orientation="horizontal" />
-          </ScrollArea>
-        </section>
-      ))}
+            
+            <ScrollArea className="w-full">
+              <div className="flex gap-6 pb-6">
+                {(events || []).map((event) => (
+                  <Card key={event.id} className="min-w-[280px] md:min-w-[340px] overflow-hidden border-none shadow-md group">
+                    <div className="relative aspect-[16/9] overflow-hidden">
+                      <Image 
+                        src={event.heroImageUrl || "https://picsum.photos/seed/event/600/338"} 
+                        alt={event.title} 
+                        fill 
+                        className="object-cover group-hover:scale-105 transition-transform duration-500" 
+                      />
+                      <div className="absolute top-3 right-3">
+                        <Button size="icon" variant="secondary" className="rounded-full bg-white/80 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Heart className="w-4 h-4 text-red-500" />
+                        </Button>
+                      </div>
+                      <Badge className={cn(
+                        "absolute top-3 left-3 text-white border-none",
+                        CATEGORIES.find(c => c.name === event.category)?.color || "bg-primary"
+                      )}>
+                        {event.category || "General"}
+                      </Badge>
+                    </div>
+                    <CardContent className="p-4">
+                      <h3 className="font-bold text-lg mb-2 line-clamp-1">{event.title}</h3>
+                      <div className="space-y-2 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <CalendarIcon className="w-4 h-4 text-primary" />
+                          {event.startDate ? new Date(event.startDate).toLocaleDateString() : "Date TBD"}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-primary" />
+                          <span className="truncate">{event.venueName || "Location TBD"}</span>
+                        </div>
+                      </div>
+                      <div className="mt-4 flex justify-between items-center">
+                        <span className={cn(
+                          "font-bold text-lg",
+                          event.isFree ? "text-green-600" : "text-primary"
+                        )}>
+                          {event.isFree ? "Free" : `₹${event.price}`}
+                        </span>
+                        <Button size="sm" className="bg-accent text-white">Interested</Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+                {(events || []).length === 0 && (
+                  <div className="flex flex-col items-center justify-center w-full py-10 bg-white rounded-xl border border-dashed">
+                    <p className="text-muted-foreground">No events found in this category.</p>
+                  </div>
+                )}
+              </div>
+              <ScrollBar orientation="horizontal" />
+            </ScrollArea>
+          </section>
+        ))
+      )}
     </div>
   );
 }

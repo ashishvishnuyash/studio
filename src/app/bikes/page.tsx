@@ -1,10 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Filter, Search, Star, Bike as BikeIcon, Zap, MapPin } from "lucide-react";
+import { Filter, Search, Star, Bike as BikeIcon, Zap, MapPin, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -24,67 +23,24 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
-
-const BIKES = [
-  {
-    id: "1",
-    name: "Summit E-Explorer",
-    desc: "Robust mountain bike for rugged terrains and high altitudes.",
-    terrain: "Mountain",
-    size: "L",
-    hourlyPrice: 150,
-    dailyPrice: 1200,
-    available: true,
-    rating: 4.8,
-    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl || "https://picsum.photos/seed/bike1/600/338"
-  },
-  {
-    id: "2",
-    name: "City Glide Lite",
-    desc: "Lightweight and efficient for easy city commutes.",
-    terrain: "City",
-    size: "M",
-    hourlyPrice: 100,
-    dailyPrice: 800,
-    available: true,
-    rating: 4.5,
-    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl || "https://picsum.photos/seed/bike2/600/338"
-  },
-  {
-    id: "3",
-    name: "Hybrid X-Trail",
-    desc: "Versatile bike for both smooth roads and gravel trails.",
-    terrain: "Hybrid",
-    size: "S",
-    hourlyPrice: 120,
-    dailyPrice: 1000,
-    available: false,
-    rating: 4.6,
-    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl || "https://picsum.photos/seed/bike1/600/338"
-  },
-  {
-    id: "4",
-    name: "Aero Pro Road",
-    desc: "High-speed electric road bike for serious distance.",
-    terrain: "Road",
-    size: "XL",
-    hourlyPrice: 200,
-    dailyPrice: 1500,
-    available: true,
-    rating: 4.9,
-    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl || "https://picsum.photos/seed/bike2/600/338"
-  }
-];
+import { useCollection, useMemoFirebase, useFirestore } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 export default function BikesPage() {
   const [search, setSearch] = useState("");
   const [terrain, setTerrain] = useState("all");
+  const firestore = useFirestore();
 
-  const filteredBikes = BIKES.filter(bike => {
-    const matchesSearch = bike.name.toLowerCase().includes(search.toLowerCase());
-    const matchesTerrain = terrain === "all" || bike.terrain === terrain;
+  const bikesQuery = useMemoFirebase(() => {
+    return collection(firestore, "bikes");
+  }, [firestore]);
+
+  const { data: bikes, isLoading } = useCollection(bikesQuery);
+
+  const filteredBikes = (bikes || []).filter(bike => {
+    const matchesSearch = (bike.name || "").toLowerCase().includes(search.toLowerCase());
+    const matchesTerrain = terrain === "all" || bike.terrainType === terrain;
     return matchesSearch && matchesTerrain;
   });
 
@@ -163,66 +119,72 @@ export default function BikesPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredBikes.map(bike => (
-          <Link key={bike.id} href={`/bikes/${bike.id}`}>
-            <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-300 border-none shadow-md bg-white rounded-3xl">
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <Image 
-                  src={bike.image} 
-                  alt={bike.name} 
-                  fill 
-                  className="object-cover group-hover:scale-110 transition-transform duration-700" 
-                />
-                <Badge 
-                  className={cn(
-                    "absolute top-4 right-4 text-white border-none shadow-lg px-3 py-1 font-bold",
-                    bike.available ? "bg-green-500" : "bg-red-500"
-                  )}
-                >
-                  {bike.available ? "Available" : "Booked"}
-                </Badge>
-                <div className="absolute bottom-4 left-4">
-                   <Badge className="bg-white/90 backdrop-blur-md text-primary border-none shadow-md font-bold px-3 py-1">
-                     {bike.terrain}
-                   </Badge>
-                </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-bold text-2xl group-hover:text-primary transition-colors">{bike.name}</h3>
-                  <div className="flex items-center gap-1.5 text-accent font-bold bg-accent/5 px-2 py-1 rounded-lg">
-                    <Star className="w-4 h-4 fill-current" />
-                    {bike.rating}
+      {isLoading ? (
+        <div className="flex justify-center py-20">
+          <Loader2 className="w-10 h-10 animate-spin text-primary" />
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredBikes.map(bike => (
+            <Link key={bike.id} href={`/bikes/${bike.id}`}>
+              <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-300 border-none shadow-md bg-white rounded-3xl h-full flex flex-col">
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <Image 
+                    src={bike.mainImageUrl || "https://picsum.photos/seed/bike/600/338"} 
+                    alt={bike.name} 
+                    fill 
+                    className="object-cover group-hover:scale-110 transition-transform duration-700" 
+                  />
+                  <Badge 
+                    className={cn(
+                      "absolute top-4 right-4 text-white border-none shadow-lg px-3 py-1 font-bold",
+                      bike.availabilityStatus === "available" ? "bg-green-500" : "bg-red-500"
+                    )}
+                  >
+                    {bike.availabilityStatus === "available" ? "Available" : "Booked"}
+                  </Badge>
+                  <div className="absolute bottom-4 left-4">
+                    <Badge className="bg-white/90 backdrop-blur-md text-primary border-none shadow-md font-bold px-3 py-1">
+                      {bike.terrainType}
+                    </Badge>
                   </div>
                 </div>
-                <p className="text-muted-foreground text-sm mb-6 line-clamp-2 leading-relaxed">{bike.desc}</p>
-                
-                <div className="flex items-end justify-between">
-                   <div>
-                     <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-1">Daily rate</p>
-                     <div className="flex items-baseline gap-1">
-                       <span className="text-3xl font-bold text-primary">₹{bike.dailyPrice}</span>
-                       <span className="text-muted-foreground text-xs font-medium">/ day</span>
-                     </div>
-                   </div>
-                   <div className="text-right">
-                     <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-1">Hourly</p>
-                     <span className="text-lg font-bold text-accent">₹{bike.hourlyPrice}</span>
-                   </div>
-                </div>
-              </CardContent>
-              <CardFooter className="p-6 pt-0">
-                <Button className="w-full bg-primary/5 text-primary border-primary/20 hover:bg-primary hover:text-white transition-all h-12 rounded-2xl font-bold" disabled={!bike.available}>
-                  {bike.available ? "View Details & Book" : "Notify When Available"}
-                </Button>
-              </CardFooter>
-            </Card>
-          </Link>
-        ))}
-      </div>
+                <CardContent className="p-6 flex-1">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="font-bold text-2xl group-hover:text-primary transition-colors">{bike.name}</h3>
+                    <div className="flex items-center gap-1.5 text-accent font-bold bg-accent/5 px-2 py-1 rounded-lg">
+                      <Star className="w-4 h-4 fill-current" />
+                      {bike.rating || "4.5"}
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground text-sm mb-6 line-clamp-2 leading-relaxed">{bike.description}</p>
+                  
+                  <div className="flex items-end justify-between">
+                    <div>
+                      <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-1">Daily rate</p>
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-3xl font-bold text-primary">₹{bike.dailyPrice}</span>
+                        <span className="text-muted-foreground text-xs font-medium">/ day</span>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-1">Hourly</p>
+                      <span className="text-lg font-bold text-accent">₹{bike.hourlyPrice}</span>
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter className="p-6 pt-0">
+                  <Button className="w-full bg-primary/5 text-primary border-primary/20 hover:bg-primary hover:text-white transition-all h-12 rounded-2xl font-bold" disabled={bike.availabilityStatus !== "available"}>
+                    {bike.availabilityStatus === "available" ? "View Details & Book" : "Notify When Available"}
+                  </Button>
+                </CardFooter>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      )}
 
-      {filteredBikes.length === 0 && (
+      {!isLoading && filteredBikes.length === 0 && (
         <div className="text-center py-32 bg-white rounded-3xl border-2 border-dashed border-primary/20 shadow-inner mt-8">
           <BikeIcon className="w-20 h-20 text-muted-foreground/30 mx-auto mb-6" />
           <h2 className="text-3xl font-bold text-primary mb-2">No bikes matching your search</h2>
