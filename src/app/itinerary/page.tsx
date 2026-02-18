@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -11,6 +10,7 @@ import { Calendar as CalendarIcon, MapPin, Sparkles, Loader2, Music, Utensils, G
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 const INTERESTS = [
   { id: 'Music', icon: Music, label: 'Music' },
