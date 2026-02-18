@@ -7,7 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
-const HERO_IMAGE = PlaceHolderImages.find(img => img.id === "hero-home");
+const HERO_IMAGE = PlaceHolderImages.find(img => img.id === "hero-home") || {
+  imageUrl: "https://picsum.photos/seed/explore/1200/600"
+};
 
 const categories = [
   {
@@ -16,7 +18,7 @@ const categories = [
     href: "/bikes",
     icon: Bike,
     color: "bg-green-100 text-green-700",
-    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl || "https://picsum.photos/seed/bike1/600/338"
   },
   {
     title: "Events Nearby",
@@ -24,7 +26,7 @@ const categories = [
     href: "/events",
     icon: Calendar,
     color: "bg-orange-100 text-orange-700",
-    image: PlaceHolderImages.find(img => img.id === "event-1")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "event-1")?.imageUrl || "https://picsum.photos/seed/event1/600/338"
   },
   {
     title: "Yoga Retreats",
@@ -32,7 +34,7 @@ const categories = [
     href: "/retreats",
     icon: Leaf,
     color: "bg-teal-100 text-teal-700",
-    image: PlaceHolderImages.find(img => img.id === "retreat-1")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "retreat-1")?.imageUrl || "https://picsum.photos/seed/retreat1/800/450"
   },
   {
     title: "Group Trips",
@@ -40,7 +42,7 @@ const categories = [
     href: "/trips",
     icon: Users,
     color: "bg-blue-100 text-blue-700",
-    image: PlaceHolderImages.find(img => img.id === "trip-1")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "trip-1")?.imageUrl || "https://picsum.photos/seed/trip1/600/338"
   }
 ];
 
@@ -50,7 +52,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[650px] w-full flex items-center justify-center overflow-hidden">
         <Image
-          src={HERO_IMAGE?.imageUrl || ""}
+          src={HERO_IMAGE.imageUrl}
           alt="Adventure Background"
           fill
           className="object-cover brightness-[0.7] scale-105"
@@ -87,7 +89,7 @@ export default function Home() {
               <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-500 border-none rounded-3xl bg-white shadow-xl">
                 <div className="relative h-56 w-full overflow-hidden">
                   <Image 
-                    src={cat.image || ""} 
+                    src={cat.image} 
                     alt={cat.title} 
                     fill 
                     className="object-cover group-hover:scale-110 transition-transform duration-700" 
@@ -152,7 +154,7 @@ export default function Home() {
           <div className="w-full md:w-1/2 relative">
             <div className="relative h-[450px] rounded-3xl overflow-hidden shadow-2xl z-10 border-8 border-white">
               <Image 
-                src={PlaceHolderImages.find(img => img.id === "retreat-2")?.imageUrl || ""} 
+                src={PlaceHolderImages.find(img => img.id === "retreat-2")?.imageUrl || "https://picsum.photos/seed/retreat2/800/450"} 
                 alt="Retreat Featured" 
                 fill 
                 className="object-cover hover:scale-105 transition-transform duration-700" 

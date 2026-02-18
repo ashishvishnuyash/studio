@@ -25,7 +25,7 @@ const BIKES = [
     available: true,
     rating: 4.8,
     reviews: 42,
-    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl,
+    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl || "https://picsum.photos/seed/bike1/600/338",
     specs: {
       frame: "Aluminum Alloy 6061",
       gears: "Shimano 21-Speed",
@@ -45,7 +45,7 @@ const BIKES = [
     available: true,
     rating: 4.5,
     reviews: 28,
-    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl,
+    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl || "https://picsum.photos/seed/bike2/600/338",
     specs: {
       frame: "High-Tensile Steel",
       gears: "Single-Speed Electric",
@@ -70,7 +70,7 @@ export default function BikeDetailPage({ params }: { params: Promise<{ id: strin
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="space-y-6">
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border">
-            <Image src={bike.image || ""} alt={bike.name} fill className="object-cover" />
+            <Image src={bike.image} alt={bike.name} fill className="object-cover" />
             <Badge className="absolute top-4 right-4 bg-white/90 text-primary border-none shadow-md backdrop-blur-sm">
               {bike.available ? "Ready to Rent" : "Coming Soon"}
             </Badge>

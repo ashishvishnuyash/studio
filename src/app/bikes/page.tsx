@@ -38,7 +38,7 @@ const BIKES = [
     dailyPrice: 1200,
     available: true,
     rating: 4.8,
-    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl || "https://picsum.photos/seed/bike1/600/338"
   },
   {
     id: "2",
@@ -50,7 +50,7 @@ const BIKES = [
     dailyPrice: 800,
     available: true,
     rating: 4.5,
-    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl || "https://picsum.photos/seed/bike2/600/338"
   },
   {
     id: "3",
@@ -62,7 +62,7 @@ const BIKES = [
     dailyPrice: 1000,
     available: false,
     rating: 4.6,
-    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "bike-1")?.imageUrl || "https://picsum.photos/seed/bike1/600/338"
   },
   {
     id: "4",
@@ -74,7 +74,7 @@ const BIKES = [
     dailyPrice: 1500,
     available: true,
     rating: 4.9,
-    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === "bike-2")?.imageUrl || "https://picsum.photos/seed/bike2/600/338"
   }
 ];
 
@@ -169,7 +169,7 @@ export default function BikesPage() {
             <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-300 border-none shadow-md bg-white rounded-3xl">
               <div className="relative aspect-[16/9] overflow-hidden">
                 <Image 
-                  src={bike.image || ""} 
+                  src={bike.image} 
                   alt={bike.name} 
                   fill 
                   className="object-cover group-hover:scale-110 transition-transform duration-700" 
