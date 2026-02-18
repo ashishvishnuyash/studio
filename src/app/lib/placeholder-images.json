@@ -1,0 +1,65 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "bike-1",
+      "description": "Premium mountain electric bike",
+      "imageUrl": "https://picsum.photos/seed/bike1/600/338",
+      "imageHint": "mountain e-bike"
+    },
+    {
+      "id": "bike-2",
+      "description": "City commuter electric bike",
+      "imageUrl": "https://picsum.photos/seed/bike2/600/338",
+      "imageHint": "city bicycle"
+    },
+    {
+      "id": "retreat-1",
+      "description": "Serene yoga retreat in Himalayas",
+      "imageUrl": "https://picsum.photos/seed/retreat1/800/450",
+      "imageHint": "yoga retreat"
+    },
+    {
+      "id": "retreat-2",
+      "description": "Beachfront wellness center",
+      "imageUrl": "https://picsum.photos/seed/retreat2/800/450",
+      "imageHint": "beach meditation"
+    },
+    {
+      "id": "event-1",
+      "description": "Local music festival",
+      "imageUrl": "https://picsum.photos/seed/event1/600/338",
+      "imageHint": "music festival"
+    },
+    {
+      "id": "event-2",
+      "description": "Food and wine tasting",
+      "imageUrl": "https://picsum.photos/seed/event2/600/338",
+      "imageHint": "food festival"
+    },
+    {
+      "id": "trip-1",
+      "description": "Weekend trekking group trip",
+      "imageUrl": "https://picsum.photos/seed/trip1/600/338",
+      "imageHint": "hiking group"
+    },
+    {
+      "id": "trip-2",
+      "description": "Heritage city walk",
+      "imageUrl": "https://picsum.photos/seed/trip2/600/338",
+      "imageHint": "old city architecture"
+    },
+    {
+      "id": "hero-home",
+      "description": "Wanderlust Explorer Hero",
+      "imageUrl": "https://picsum.photos/seed/explore/1200/600",
+      "imageHint": "nature exploration"
+    },
+    {
+      "id": "instructor-1",
+      "description": "Yoga instructor",
+      "imageUrl": "https://picsum.photos/seed/yogateacher/400/400",
+      "imageHint": "yoga teacher"
+    }
+  ]
+}
