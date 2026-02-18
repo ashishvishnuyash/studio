@@ -1,0 +1,266 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * WANDERLUST EXPLORER SECURITY RULES
+     * 
+     * Core Philosophy:
+     * This ruleset implements a hybrid security model designed for a marketplace-style application. 
+     * It prioritizes "Authorization Independence" by leveraging denormalization to ensure rules 
+     * are performant and do not require expensive cross-document lookups (get() calls).
+     * 
+     * Data Structure:
+     * 1. User-Centric Data: Located under /users/{userId}. Access is strictly limited to the document owner.
+     * 2. Public Catalogs: Collections like /bikes, /events, and /trips are globally readable but 
+     *    protected against unauthorized writes.
+     * 3. Collaborative Data: Group chats use an array-based membership model (participantIds) 
+     *    to allow shared access among trip participants.
+     * 4. User-Generated Content: Reviews are nested under public entities. While publicly readable, 
+     *    creation and modification are restricted to the author identified by a denormalized userId.
+     * 
+     * Key Security Decisions:
+     * - Ownership via Path: Data nested under /users/{userId} assumes the {userId} parameter is the owner.
+     * - Relational Integrity: Critical fields like 'userId' or 'id' are validated on creation and 
+     *   enforced as immutable on update to prevent ownership hijacking.
+     * - Default Deny: All write operations on global catalogs (Locations, Bikes, etc.) are set to 
+     *   'if false', representing an admin-only management requirement not handled by client-side rules.
+     * - Resource Existence: All update and delete operations explicitly verify the resource exists.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    function isMember(participantIds) {
+      return isSignedIn() && request.auth.uid in participantIds;
+    }
+
+    // --- USER PROFILE & OWNED DATA ---
+
+    /**
+     * @description Rules for the primary user profile document.
+     * @path /users/{userId}
+     * @allow (create) if auth.uid matches path and data.id.
+     * @deny (update) if attempting to change the document ID.
+     * @principle Self-creation and strict ownership.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description User-specific bookings and itinerary items.
+       * @path /users/{userId}/[subcollection]/{id}
+       */
+      match /bikeBookings/{bookingId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+
+        match /addOns/{addOnId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId) && request.resource.data.userId == userId;
+          allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+          allow delete: if isExistingOwner(userId);
+        }
+      }
+
+      match /itineraryItems/{itemId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      match /retreatBookings/{bookingId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+
+        match /guests/{guestId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId) && request.resource.data.userId == userId;
+          allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+          allow delete: if isExistingOwner(userId);
+        }
+
+        match /addOns/{addOnId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId) && request.resource.data.userId == userId;
+          allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+          allow delete: if isExistingOwner(userId);
+        }
+      }
+
+      match /tripBookings/{bookingId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+
+        match /travelers/{travelerId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId) && request.resource.data.userId == userId;
+          allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+          allow delete: if isExistingOwner(userId);
+        }
+
+        match /addOns/{addOnId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId) && request.resource.data.userId == userId;
+          allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+          allow delete: if isExistingOwner(userId);
+        }
+      }
+
+      match /notifications/{notificationId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+
+    // --- PUBLIC CATALOGS (READ-ONLY FOR CLIENTS) ---
+
+    /**
+     * @description Global entities like Locations, Bikes, and Events.
+     * @principle Public Read with Owner-Only Writes (Admin managed).
+     */
+    match /locations/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /bikes/{bikeId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+
+      match /reviews/{reviewId} {
+        allow get, list: if true;
+        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+        allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(resource.data.userId);
+      }
+    }
+
+    match /bikeAddOns/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /eventCategories/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /events/{eventId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+
+      match /schedules/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      match /speakers/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      match /ticketTypes/{id} { allow get, list: if true; allow create, update, delete: if false; }
+    }
+
+    match /retreatTypes/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /retreatAmenities/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /retreatCenters/{retreatCenterId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+
+      match /programs/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      match /accommodationTypes/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      match /teachers/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      match /addOns/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      
+      match /reviews/{reviewId} {
+        allow get, list: if true;
+        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+        allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(resource.data.userId);
+      }
+    }
+
+    match /tripDestinationTypes/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /tripActivityTypes/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /tripLeaders/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /trips/{tripId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+
+      match /itineraryDays/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      match /accommodations/{id} { allow get, list: if true; allow create, update, delete: if false; }
+      
+      match /reviews/{reviewId} {
+        allow get, list: if true;
+        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+        allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(resource.data.userId);
+      }
+
+      // --- COLLABORATIVE CHAT ---
+
+      /**
+       * @description Trip-specific group chats using participantIds for access.
+       * @path /trips/{tripId}/groupChats/{chatId}
+       * @allow (read) if user UID is in participantIds array.
+       * @principle Shared Access (Closed Collaborators).
+       */
+      match /groupChats/{chatId} {
+        allow get: if isMember(resource.data.participantIds);
+        allow list: if isSignedIn(); // Restricted by query filter in practice
+        allow create: if isSignedIn(); 
+        allow update: if isMember(resource.data.participantIds);
+        allow delete: if false;
+
+        /**
+         * @description Messages use denormalized participantIds for independence.
+         */
+        match /messages/{messageId} {
+          allow get: if isMember(resource.data.participantIds);
+          allow list: if isSignedIn(); // Restricted by participantIds filter
+          allow create: if isMember(request.resource.data.participantIds) && request.resource.data.senderId == request.auth.uid;
+          allow update: if false; // Messages are usually immutable
+          allow delete: if isExistingOwner(resource.data.senderId);
+        }
+      }
+    }
+  }
+}

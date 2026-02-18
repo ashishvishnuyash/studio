@@ -1,0 +1,2777 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile information and preferences within the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address. (Unique and used for communication)",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's phone number."
+        },
+        "profilePictureUrl": {
+          "type": "string",
+          "description": "URL to the user's profile picture.",
+          "format": "uri"
+        },
+        "govtIdVerified": {
+          "type": "boolean",
+          "description": "Indicates if the user's government ID has been verified for services like bike rental and yoga retreats."
+        },
+        "favoriteBikeIds": {
+          "type": "array",
+          "description": "References to bikes the user has marked as favorites. (Relationship: UserProfile N:N Bike)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoriteEventIds": {
+          "type": "array",
+          "description": "References to events the user has marked as favorites. (Relationship: UserProfile N:N Event)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoriteRetreatIds": {
+          "type": "array",
+          "description": "References to yoga retreat centers the user has wishlisted. (Relationship: UserProfile N:N RetreatCenter)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoriteTripIds": {
+          "type": "array",
+          "description": "References to weekend group trips the user has marked as favorites. (Relationship: UserProfile N:N Trip)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preferredPickupLocationIds": {
+          "type": "array",
+          "description": "References to locations the user prefers for pick-up/drop-off services. (Relationship: UserProfile N:N Location)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languagePreference": {
+          "type": "string",
+          "description": "The user's preferred language (e.g., 'en', 'hi', 'bn')."
+        },
+        "notificationSettings": {
+          "type": "array",
+          "description": "A list of notification types the user wants to receive.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "phoneNumber",
+        "govtIdVerified"
+      ]
+    },
+    "Location": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Location",
+      "type": "object",
+      "description": "Represents a geographical location, used for event venues, bike pick-up points, retreat centers, or trip destinations.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Location entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "A descriptive name for the location (e.g., 'Downtown Rental Hub', 'Conference Center')."
+        },
+        "addressLine1": {
+          "type": "string",
+          "description": "The first line of the street address."
+        },
+        "addressLine2": {
+          "type": "string",
+          "description": "The second line of the street address (optional)."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city of the location."
+        },
+        "state": {
+          "type": "string",
+          "description": "The state or province of the location."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country of the location."
+        },
+        "postalCode": {
+          "type": "string",
+          "description": "The postal code of the location."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "The geographical latitude of the location."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "The geographical longitude of the location."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "addressLine1",
+        "city",
+        "state",
+        "country",
+        "postalCode",
+        "latitude",
+        "longitude"
+      ]
+    },
+    "Bike": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Bike",
+      "type": "object",
+      "description": "Represents an electric bike available for rental, including its specifications and pricing.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Bike entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The marketing name or model of the bike."
+        },
+        "model": {
+          "type": "string",
+          "description": "The specific model identifier of the bike."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the bike's features and suitability (max 50 characters for browse screen)."
+        },
+        "hourlyPrice": {
+          "type": "number",
+          "description": "The rental price per hour for the bike (in ₹)."
+        },
+        "dailyPrice": {
+          "type": "number",
+          "description": "The rental price per day for the bike (in ₹)."
+        },
+        "mainImageUrl": {
+          "type": "string",
+          "description": "URL to the high-quality main image of the bike (16:9 aspect ratio).",
+          "format": "uri"
+        },
+        "imageGalleryUrls": {
+          "type": "array",
+          "description": "URLs to additional images of the bike for a gallery view.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "availabilityStatus": {
+          "type": "string",
+          "description": "Current availability status of the bike.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "terrainType": {
+          "type": "string",
+          "description": "The type of terrain the bike is suited for (e.g., 'Road', 'Mountain').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "size": {
+          "type": "string",
+          "description": "The size of the bike (e.g., 'S', 'M', 'L', 'XL').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "frameType": {
+          "type": "string",
+          "description": "The type of frame of the bike (e.g., 'Step-through', 'Diamond')."
+        },
+        "frameMaterial": {
+          "type": "string",
+          "description": "The material of the bike frame (e.g., 'Aluminum', 'Carbon Fiber')."
+        },
+        "gearSystem": {
+          "type": "string",
+          "description": "Details about the bike's gear system (e.g., '7-speed Shimano')."
+        },
+        "wheelSize": {
+          "type": "string",
+          "description": "The size of the bike's wheels (e.g., '26 inch', '700c')."
+        },
+        "weightCapacity": {
+          "type": "number",
+          "description": "The maximum weight capacity of the bike in kilograms."
+        },
+        "features": {
+          "type": "array",
+          "description": "A list of additional features included with the bike (e.g., 'basket', 'lights', 'lock').",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "model",
+        "description",
+        "hourlyPrice",
+        "dailyPrice",
+        "mainImageUrl",
+        "availabilityStatus",
+        "terrainType",
+        "size"
+      ]
+    },
+    "BikeAddOn": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BikeAddOn",
+      "type": "object",
+      "description": "Represents an optional accessory or service that can be added to a bike rental.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BikeAddOn entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the add-on (e.g., 'Helmet', 'Phone Mount', 'Insurance Coverage')."
+        },
+        "dailyPrice": {
+          "type": "number",
+          "description": "The daily price for the add-on (in ₹/day)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the add-on."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dailyPrice"
+      ]
+    },
+    "BikeBooking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BikeBooking",
+      "type": "object",
+      "description": "Represents a confirmed or pending booking for an electric bike.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BikeBooking entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who made the booking. (Relationship: UserProfile 1:N BikeBooking)"
+        },
+        "bikeId": {
+          "type": "string",
+          "description": "Reference to the Bike that is being rented. (Relationship: Bike 1:N BikeBooking)"
+        },
+        "pickupLocationId": {
+          "type": "string",
+          "description": "Reference to the Location where the bike will be picked up. (Relationship: Location 1:N BikeBooking)"
+        },
+        "dropoffLocationId": {
+          "type": "string",
+          "description": "Reference to the Location where the bike will be dropped off. Can be same as pickup location. (Relationship: Location 1:N BikeBooking)"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date and time of the rental period.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date and time of the rental period.",
+          "format": "date-time"
+        },
+        "durationHours": {
+          "type": "number",
+          "description": "The total duration of the rental in hours (auto-calculated)."
+        },
+        "durationDays": {
+          "type": "number",
+          "description": "The total duration of the rental in days (auto-calculated)."
+        },
+        "baseRentalCost": {
+          "type": "number",
+          "description": "The cost of the bike rental before add-ons and taxes."
+        },
+        "addOnsCost": {
+          "type": "number",
+          "description": "The total cost of all selected add-ons."
+        },
+        "bookingReferenceNumber": {
+          "type": "string",
+          "description": "A unique alphanumeric reference number for the booking (8 characters)."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the bike booking.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount paid or to be paid for the booking, including add-ons and taxes."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the total amount (e.g., 'INR')."
+        },
+        "bookingDate": {
+          "type": "string",
+          "description": "The date and time when the booking was made.",
+          "format": "date-time"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "The status of the payment for the booking.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "qrCodeUrl": {
+          "type": "string",
+          "description": "URL to the QR code for bike pickup.",
+          "format": "uri"
+        },
+        "pickupInstructions": {
+          "type": "string",
+          "description": "Specific instructions for picking up the bike."
+        },
+        "gstAmount": {
+          "type": "number",
+          "description": "The Goods and Services Tax amount (18%) applied to the booking."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "bikeId",
+        "pickupLocationId",
+        "dropoffLocationId",
+        "startDate",
+        "endDate",
+        "durationHours",
+        "durationDays",
+        "baseRentalCost",
+        "bookingReferenceNumber",
+        "status",
+        "totalAmount",
+        "currency",
+        "bookingDate",
+        "paymentStatus",
+        "gstAmount"
+      ]
+    },
+    "BikeBookingAddOn": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BikeBookingAddOn",
+      "type": "object",
+      "description": "Represents a specific add-on chosen for a bike rental booking.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BikeBookingAddOn entity."
+        },
+        "bikeBookingId": {
+          "type": "string",
+          "description": "Reference to the BikeBooking this add-on belongs to. (Relationship: BikeBooking 1:N BikeBookingAddOn)"
+        },
+        "addOnId": {
+          "type": "string",
+          "description": "Reference to the BikeAddOn chosen. (Relationship: BikeAddOn 1:N BikeBookingAddOn)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of the add-on selected."
+        },
+        "cost": {
+          "type": "number",
+          "description": "The total cost for this specific add-on item in the booking."
+        }
+      },
+      "required": [
+        "id",
+        "bikeBookingId",
+        "addOnId",
+        "quantity",
+        "cost"
+      ]
+    },
+    "EventCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EventCategory",
+      "type": "object",
+      "description": "Defines a category for events, used for filtering and visual styling.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EventCategory entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the event category (e.g., 'Music', 'Food & Dining')."
+        },
+        "colorCode": {
+          "type": "string",
+          "description": "A hexadecimal color code associated with the category for UI elements (e.g., '#FF8A65')."
+        },
+        "iconUrl": {
+          "type": "string",
+          "description": "URL to an icon representing the category.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "colorCode"
+      ]
+    },
+    "Event": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Event",
+      "type": "object",
+      "description": "Represents a single event listing that users can discover and show interest in.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Event entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the event (max 2 lines)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the event (max 3 lines for card view)."
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "description": "URL to the primary hero image for the event listing (16:9 aspect ratio).",
+          "format": "uri"
+        },
+        "imageGalleryUrls": {
+          "type": "array",
+          "description": "URLs to additional images for the event's gallery.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date and time of the event.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date and time of the event.",
+          "format": "date-time"
+        },
+        "locationId": {
+          "type": "string",
+          "description": "Reference to the Location where the event is held. (Relationship: Location 1:N Event)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to the EventCategory this event belongs to. (Relationship: EventCategory 1:N Event)"
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the event, or 0 if it's free."
+        },
+        "isFree": {
+          "type": "boolean",
+          "description": "Indicates if the event is free of charge."
+        },
+        "organizerName": {
+          "type": "string",
+          "description": "The name of the event organizer."
+        },
+        "organizerLogoUrl": {
+          "type": "string",
+          "description": "URL to the organizer's logo.",
+          "format": "uri"
+        },
+        "organizerBio": {
+          "type": "string",
+          "description": "A short biography or description of the event organizer."
+        },
+        "venueName": {
+          "type": "string",
+          "description": "The name of the venue where the event is taking place."
+        },
+        "accessibilityOptions": {
+          "type": "array",
+          "description": "A list of accessibility options for the event (e.g., 'wheelchair accessible', 'family-friendly').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interestedCount": {
+          "type": "number",
+          "description": "The number of users who have marked themselves as 'Interested' in the event."
+        },
+        "goingCount": {
+          "type": "number",
+          "description": "The number of users who have marked themselves as 'Going' to the event."
+        },
+        "externalTicketingUrl": {
+          "type": "string",
+          "description": "URL to an external platform for purchasing tickets, if applicable.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "heroImageUrl",
+        "startDate",
+        "endDate",
+        "locationId",
+        "categoryId",
+        "price",
+        "isFree",
+        "organizerName",
+        "venueName"
+      ]
+    },
+    "EventSchedule": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EventSchedule",
+      "type": "object",
+      "description": "Represents a specific session or part of an event's schedule.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EventSchedule entity."
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Reference to the Event this schedule item belongs to. (Relationship: Event 1:N EventSchedule)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the schedule item (e.g., 'Opening Ceremony', 'Keynote Speech')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the activity or session."
+        },
+        "startTime": {
+          "type": "string",
+          "description": "The start time of the schedule item.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "The end time of the schedule item.",
+          "format": "date-time"
+        },
+        "dayNumber": {
+          "type": "number",
+          "description": "The day number of the event this schedule item occurs on (e.g., 1 for day one)."
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "title",
+        "startTime",
+        "endTime",
+        "dayNumber"
+      ]
+    },
+    "EventSpeaker": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EventSpeaker",
+      "type": "object",
+      "description": "Represents a speaker or performer at an event.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EventSpeaker entity."
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Reference to the Event this speaker is associated with. (Relationship: Event 1:N EventSpeaker)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the speaker or performer."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL to the speaker's photo.",
+          "format": "uri"
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography of the speaker or performer."
+        },
+        "specialization": {
+          "type": "string",
+          "description": "The area of expertise or specialization of the speaker."
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "name",
+        "photoUrl",
+        "bio"
+      ]
+    },
+    "EventTicketType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EventTicketType",
+      "type": "object",
+      "description": "Defines different types of tickets available for an event, if managed internally or to display options.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EventTicketType entity."
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Reference to the Event this ticket type belongs to. (Relationship: Event 1:N EventTicketType)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the ticket type (e.g., 'General Admission', 'VIP', 'Early Bird')."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of this ticket type."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of what's included with this ticket type."
+        },
+        "availableQuantity": {
+          "type": "number",
+          "description": "The number of tickets of this type currently available."
+        },
+        "earlyBirdEndDate": {
+          "type": "string",
+          "description": "The end date for early bird pricing, if applicable.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "name",
+        "price",
+        "availableQuantity"
+      ]
+    },
+    "ItineraryItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ItineraryItem",
+      "type": "object",
+      "description": "Represents a single event or activity added to a user's personalized itinerary.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ItineraryItem entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who owns this itinerary item. (Relationship: UserProfile 1:N ItineraryItem)"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Reference to the Event included in the itinerary. (Relationship: Event 1:N ItineraryItem)"
+        },
+        "plannedDate": {
+          "type": "string",
+          "description": "The specific date this event is planned for in the user's itinerary.",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Personal notes or reminders for this itinerary item."
+        },
+        "estimatedTravelTimeMinutes": {
+          "type": "number",
+          "description": "Estimated travel time in minutes to reach this event from the previous one (if any)."
+        },
+        "weatherForecast": {
+          "type": "string",
+          "description": "A brief weather forecast for the event day."
+        },
+        "reminderHoursBefore": {
+          "type": "number",
+          "description": "Number of hours before the event to send a reminder (e.g., 24, 2)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "eventId",
+        "plannedDate"
+      ]
+    },
+    "RetreatType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatType",
+      "type": "object",
+      "description": "Defines different styles or focus areas for yoga retreats.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatType entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the retreat type (e.g., 'Hatha', 'Vinyasa', 'Meditation')."
+        },
+        "focusArea": {
+          "type": "string",
+          "description": "The primary focus area of the retreat type (e.g., 'Stress relief', 'Detox', 'Spiritual awakening')."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "RetreatAmenity": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatAmenity",
+      "type": "object",
+      "description": "Defines amenities offered by retreat centers.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatAmenity entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the amenity (e.g., 'WiFi', 'Organic Food', 'Swimming Pool')."
+        },
+        "iconUrl": {
+          "type": "string",
+          "description": "URL to an icon representing the amenity.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "RetreatCenter": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatCenter",
+      "type": "object",
+      "description": "Represents a yoga retreat center, including its general information and offerings.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatCenter entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the retreat center."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "A short, catchy phrase describing the retreat center."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the retreat center, its philosophy, and environment."
+        },
+        "locationId": {
+          "type": "string",
+          "description": "Reference to the physical Location of the retreat center. (Relationship: Location 1:N RetreatCenter)"
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "description": "URL to the primary hero image of the retreat center.",
+          "format": "uri"
+        },
+        "imageGalleryUrls": {
+          "type": "array",
+          "description": "URLs to additional images for the retreat center's gallery.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "videoTourUrl": {
+          "type": "string",
+          "description": "URL to an optional video tour of the retreat center.",
+          "format": "uri"
+        },
+        "establishedYear": {
+          "type": "number",
+          "description": "The year the retreat center was established."
+        },
+        "maxCapacity": {
+          "type": "number",
+          "description": "The maximum number of guests the center can accommodate at one time."
+        },
+        "languagesSpoken": {
+          "type": "array",
+          "description": "A list of languages spoken by the staff at the retreat center.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "certifications": {
+          "type": "array",
+          "description": "A list of notable certifications the center holds (e.g., 'Yoga Alliance').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overallRating": {
+          "type": "number",
+          "description": "The average rating of the retreat center based on user reviews."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "The total number of reviews for the retreat center."
+        },
+        "isCertified": {
+          "type": "boolean",
+          "description": "Indicates if the retreat center has a special certification badge."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Indicates if the retreat center is featured on the platform."
+        },
+        "retreatTypeIds": {
+          "type": "array",
+          "description": "References to the types of retreats offered by the center. (Relationship: RetreatType N:N RetreatCenter)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "amenityIds": {
+          "type": "array",
+          "description": "References to the amenities available at the retreat center. (Relationship: RetreatAmenity N:N RetreatCenter)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "locationId",
+        "heroImageUrl",
+        "establishedYear",
+        "maxCapacity",
+        "languagesSpoken",
+        "overallRating",
+        "reviewCount",
+        "retreatTypeIds",
+        "amenityIds"
+      ]
+    },
+    "RetreatProgram": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatProgram",
+      "type": "object",
+      "description": "Details a specific program or package offered by a retreat center.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatProgram entity."
+        },
+        "retreatCenterId": {
+          "type": "string",
+          "description": "Reference to the RetreatCenter offering this program. (Relationship: RetreatCenter 1:N RetreatProgram)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the retreat program (e.g., '7-Day Detox & Yoga Retreat')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of what the program entails."
+        },
+        "durationDays": {
+          "type": "number",
+          "description": "The total duration of the program in days."
+        },
+        "pricePerPerson": {
+          "type": "number",
+          "description": "The base price per person for this program."
+        },
+        "availableDates": {
+          "type": "array",
+          "description": "A list of available start dates for this program.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dailySchedule": {
+          "type": "array",
+          "description": "An array representing the typical daily schedule of the program.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "minimumParticipantsMet": {
+          "type": "boolean",
+          "description": "Indicates if the minimum number of participants required to run the program has been met."
+        },
+        "retreatTypeIds": {
+          "type": "array",
+          "description": "References to the specific types of yoga or focus areas covered in this program. (Relationship: RetreatType N:N RetreatProgram)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "retreatCenterId",
+        "name",
+        "durationDays",
+        "pricePerPerson",
+        "availableDates",
+        "dailySchedule",
+        "retreatTypeIds"
+      ]
+    },
+    "RetreatAccommodationType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatAccommodationType",
+      "type": "object",
+      "description": "Defines various accommodation options available within a retreat center for a program.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatAccommodationType entity."
+        },
+        "retreatCenterId": {
+          "type": "string",
+          "description": "Reference to the RetreatCenter this accommodation type belongs to. (Relationship: RetreatCenter 1:N RetreatAccommodationType)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the accommodation type (e.g., 'Shared Dormitory', 'Private Room')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the accommodation type."
+        },
+        "priceModifier": {
+          "type": "number",
+          "description": "The additional cost per person for this accommodation type, relative to the base program price."
+        },
+        "capacity": {
+          "type": "number",
+          "description": "The number of people this accommodation type can host."
+        },
+        "bedConfiguration": {
+          "type": "string",
+          "description": "Description of the bed setup (e.g., '4-6 beds per room', '2 twin beds')."
+        },
+        "amenities": {
+          "type": "array",
+          "description": "Specific amenities available in this room type (e.g., 'Attached Bathroom', 'AC', 'Garden View').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to an image of this accommodation type.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "retreatCenterId",
+        "name",
+        "priceModifier",
+        "capacity"
+      ]
+    },
+    "RetreatTeacher": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatTeacher",
+      "type": "object",
+      "description": "Represents a yoga instructor or teacher at a retreat center.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatTeacher entity."
+        },
+        "retreatCenterId": {
+          "type": "string",
+          "description": "Reference to the RetreatCenter where this teacher instructs. (Relationship: RetreatCenter 1:N RetreatTeacher)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the teacher."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL to the teacher's profile photo.",
+          "format": "uri"
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography of the teacher, highlighting their experience and philosophy."
+        },
+        "specialization": {
+          "type": "array",
+          "description": "A list of yoga styles or areas of expertise the teacher specializes in.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "yearsExperience": {
+          "type": "number",
+          "description": "The number of years of teaching experience the instructor has."
+        },
+        "certifications": {
+          "type": "array",
+          "description": "A list of certifications held by the teacher (e.g., 'RYT 200', 'Yoga Alliance').",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "retreatCenterId",
+        "name",
+        "photoUrl",
+        "bio",
+        "specialization",
+        "yearsExperience"
+      ]
+    },
+    "RetreatAddOn": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatAddOn",
+      "type": "object",
+      "description": "Represents an optional service or item that can be added to a yoga retreat booking.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatAddOn entity."
+        },
+        "retreatCenterId": {
+          "type": "string",
+          "description": "Reference to the RetreatCenter offering this add-on. (Relationship: RetreatCenter 1:N RetreatAddOn)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the add-on (e.g., 'Private Yoga Session', 'Ayurvedic Massage')."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the add-on (in ₹)."
+        },
+        "unit": {
+          "type": "string",
+          "description": "The unit for pricing (e.g., 'per_hour', 'per_session', 'per_day')."
+        }
+      },
+      "required": [
+        "id",
+        "retreatCenterId",
+        "name",
+        "price",
+        "unit"
+      ]
+    },
+    "RetreatBooking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatBooking",
+      "type": "object",
+      "description": "Represents a confirmed or pending booking for a yoga retreat program.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatBooking entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who made the booking. (Relationship: UserProfile 1:N RetreatBooking)"
+        },
+        "retreatCenterId": {
+          "type": "string",
+          "description": "Reference to the RetreatCenter booked. (Relationship: RetreatCenter 1:N RetreatBooking)"
+        },
+        "programId": {
+          "type": "string",
+          "description": "Reference to the RetreatProgram booked. (Relationship: RetreatProgram 1:N RetreatBooking)"
+        },
+        "accommodationTypeId": {
+          "type": "string",
+          "description": "Reference to the RetreatAccommodationType selected for the booking. (Relationship: RetreatAccommodationType 1:N RetreatBooking)"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date of the retreat booking.",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date of the retreat booking.",
+          "format": "date"
+        },
+        "numberOfGuests": {
+          "type": "number",
+          "description": "The total number of guests included in this booking."
+        },
+        "bookingReferenceNumber": {
+          "type": "string",
+          "description": "A unique alphanumeric reference number for the booking."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the retreat booking.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount paid or to be paid for the booking."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the total amount (e.g., 'INR')."
+        },
+        "bookingDate": {
+          "type": "string",
+          "description": "The date and time when the booking was made.",
+          "format": "date-time"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "The status of the payment for the booking.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gstAmount": {
+          "type": "number",
+          "description": "The Goods and Services Tax amount (18%) applied to the booking."
+        },
+        "qrCodeUrl": {
+          "type": "string",
+          "description": "URL to the QR code for check-in at the retreat.",
+          "format": "uri"
+        },
+        "pickupDetails": {
+          "type": "string",
+          "description": "Details for airport or station pickup, if selected (e.g., flight/train number, arrival time)."
+        },
+        "specialRequests": {
+          "type": "string",
+          "description": "Any special requests made by the primary guest (e.g., room preferences, dietary needs)."
+        },
+        "healthConditions": {
+          "type": "string",
+          "description": "Information about the primary guest's health conditions or injuries."
+        },
+        "dietaryRestrictions": {
+          "type": "array",
+          "description": "Information about the primary guest's dietary restrictions or allergies (e.g., 'Vegan', 'No Gluten').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "description": "Name of the emergency contact person."
+        },
+        "emergencyContactRelationship": {
+          "type": "string",
+          "description": "Relationship of the emergency contact to the primary guest."
+        },
+        "emergencyContactPhoneNumber": {
+          "type": "string",
+          "description": "Phone number of the emergency contact."
+        },
+        "yogaExperienceLevel": {
+          "type": "string",
+          "description": "The primary guest's yoga experience level (e.g., 'Beginner', 'Intermediate').",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "retreatCenterId",
+        "programId",
+        "accommodationTypeId",
+        "startDate",
+        "endDate",
+        "numberOfGuests",
+        "bookingReferenceNumber",
+        "status",
+        "totalAmount",
+        "currency",
+        "bookingDate",
+        "paymentStatus",
+        "gstAmount",
+        "emergencyContactName",
+        "emergencyContactPhoneNumber",
+        "yogaExperienceLevel"
+      ]
+    },
+    "RetreatBookingGuest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatBookingGuest",
+      "type": "object",
+      "description": "Details for an additional guest within a yoga retreat booking (excluding the primary user).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatBookingGuest entity."
+        },
+        "retreatBookingId": {
+          "type": "string",
+          "description": "Reference to the RetreatBooking this guest is part of. (Relationship: RetreatBooking 1:N RetreatBookingGuest)"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the additional guest."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "description": "The date of birth of the additional guest.",
+          "format": "date"
+        },
+        "gender": {
+          "type": "string",
+          "description": "The gender of the additional guest."
+        },
+        "nationality": {
+          "type": "string",
+          "description": "The nationality of the additional guest."
+        },
+        "relationshipToPrimaryGuest": {
+          "type": "string",
+          "description": "The relationship of this guest to the primary booking guest (e.g., 'Spouse', 'Friend')."
+        },
+        "healthConditions": {
+          "type": "string",
+          "description": "Information about the additional guest's health conditions or injuries."
+        },
+        "dietaryRestrictions": {
+          "type": "array",
+          "description": "Information about the additional guest's dietary restrictions or allergies.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "retreatBookingId",
+        "fullName",
+        "dateOfBirth",
+        "gender"
+      ]
+    },
+    "RetreatBookingAddOn": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RetreatBookingAddOn",
+      "type": "object",
+      "description": "Represents a specific add-on chosen for a yoga retreat booking.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RetreatBookingAddOn entity."
+        },
+        "retreatBookingId": {
+          "type": "string",
+          "description": "Reference to the RetreatBooking this add-on belongs to. (Relationship: RetreatBooking 1:N RetreatBookingAddOn)"
+        },
+        "addOnId": {
+          "type": "string",
+          "description": "Reference to the RetreatAddOn chosen. (Relationship: RetreatAddOn 1:N RetreatBookingAddOn)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of the add-on selected."
+        },
+        "cost": {
+          "type": "number",
+          "description": "The total cost for this specific add-on item in the booking."
+        }
+      },
+      "required": [
+        "id",
+        "retreatBookingId",
+        "addOnId",
+        "quantity",
+        "cost"
+      ]
+    },
+    "TripDestinationType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripDestinationType",
+      "type": "object",
+      "description": "Defines categories for trip destinations, used for filtering and search.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripDestinationType entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the destination type (e.g., 'Beach', 'Mountains', 'Desert')."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "TripActivityType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripActivityType",
+      "type": "object",
+      "description": "Defines categories for activities available on trips, used for filtering and search.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripActivityType entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the activity type (e.g., 'Adventure', 'Relaxation', 'Cultural')."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "TripLeader": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripLeader",
+      "type": "object",
+      "description": "Represents a person leading a weekend group trip.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripLeader entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile of the trip leader, if they are an app user. (Relationship: UserProfile 1:N TripLeader)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the trip leader."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL to the trip leader's profile photo.",
+          "format": "uri"
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography of the trip leader, highlighting their experience."
+        },
+        "experienceDetails": {
+          "type": "string",
+          "description": "Detailed description of the leader's relevant experience."
+        },
+        "languagesSpoken": {
+          "type": "array",
+          "description": "A list of languages spoken by the trip leader.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "photoUrl",
+        "bio"
+      ]
+    },
+    "Trip": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Trip",
+      "type": "object",
+      "description": "Represents a weekend group trip package available for booking.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Trip entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the trip (e.g., 'Himalayan Trek Adventure')."
+        },
+        "destinationName": {
+          "type": "string",
+          "description": "The primary destination name of the trip."
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "description": "URL to the primary hero image for the trip listing.",
+          "format": "uri"
+        },
+        "imageGalleryUrls": {
+          "type": "array",
+          "description": "URLs to additional images for the trip's gallery.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the trip and what it offers."
+        },
+        "durationDays": {
+          "type": "number",
+          "description": "The total duration of the trip in days."
+        },
+        "durationNights": {
+          "type": "number",
+          "description": "The total duration of the trip in nights."
+        },
+        "departureDate": {
+          "type": "string",
+          "description": "The scheduled departure date and time for the trip.",
+          "format": "date-time"
+        },
+        "returnDate": {
+          "type": "string",
+          "description": "The scheduled return date and time for the trip.",
+          "format": "date-time"
+        },
+        "maxCapacity": {
+          "type": "number",
+          "description": "The maximum number of participants for the trip."
+        },
+        "currentParticipants": {
+          "type": "number",
+          "description": "The current number of participants who have booked or shown interest."
+        },
+        "pricePerPerson": {
+          "type": "number",
+          "description": "The base price per person for the trip."
+        },
+        "difficultyLevel": {
+          "type": "string",
+          "description": "The assessed difficulty level of the trip (e.g., 'Easy', 'Moderate').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "highlights": {
+          "type": "array",
+          "description": "A list of key attractions or activities included in the trip.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overallRating": {
+          "type": "number",
+          "description": "The average rating of the trip based on participant reviews."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "The total number of reviews for the trip."
+        },
+        "tripLeaderId": {
+          "type": "string",
+          "description": "Reference to the TripLeader for this trip. (Relationship: TripLeader 1:N Trip)"
+        },
+        "departureCity": {
+          "type": "string",
+          "description": "The primary city from which the trip departs."
+        },
+        "destinationTypeIds": {
+          "type": "array",
+          "description": "References to the types of destinations visited on the trip. (Relationship: TripDestinationType N:N Trip)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "activityTypeIds": {
+          "type": "array",
+          "description": "References to the types of activities available on the trip. (Relationship: TripActivityType N:N Trip)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "destinationName",
+        "heroImageUrl",
+        "description",
+        "durationDays",
+        "durationNights",
+        "departureDate",
+        "returnDate",
+        "maxCapacity",
+        "pricePerPerson",
+        "difficultyLevel",
+        "highlights",
+        "tripLeaderId",
+        "departureCity",
+        "destinationTypeIds",
+        "activityTypeIds"
+      ]
+    },
+    "TripItineraryDay": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripItineraryDay",
+      "type": "object",
+      "description": "Details the schedule and activities for a single day of a group trip.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripItineraryDay entity."
+        },
+        "tripId": {
+          "type": "string",
+          "description": "Reference to the Trip this itinerary day belongs to. (Relationship: Trip 1:N TripItineraryDay)"
+        },
+        "dayNumber": {
+          "type": "number",
+          "description": "The day number of the trip (e.g., 1 for Day 1)."
+        },
+        "title": {
+          "type": "string",
+          "description": "A short title for the day's activities (e.g., 'Arrival & Sightseeing')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the day's plan."
+        },
+        "activities": {
+          "type": "array",
+          "description": "A list of activities scheduled for this day.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mealsIncluded": {
+          "type": "array",
+          "description": "A list of meals included on this day (e.g., 'B' for breakfast, 'L' for lunch, 'D' for dinner).",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "tripId",
+        "dayNumber",
+        "title",
+        "activities",
+        "mealsIncluded"
+      ]
+    },
+    "TripAccommodation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripAccommodation",
+      "type": "object",
+      "description": "Details the accommodation arrangements for a specific night or period during a group trip.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripAccommodation entity."
+        },
+        "tripId": {
+          "type": "string",
+          "description": "Reference to the Trip this accommodation belongs to. (Relationship: Trip 1:N TripAccommodation)"
+        },
+        "nightNumber": {
+          "type": "number",
+          "description": "The night number during the trip this accommodation is for (e.g., 1 for the first night)."
+        },
+        "hotelName": {
+          "type": "string",
+          "description": "The name of the hotel, resort, or campsite."
+        },
+        "hotelRating": {
+          "type": "number",
+          "description": "The star rating of the accommodation."
+        },
+        "roomTypesAvailable": {
+          "type": "array",
+          "description": "A list of room types offered for this accommodation (e.g., 'Shared Room', 'Twin Sharing', 'Private Room').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to an image of the accommodation.",
+          "format": "uri"
+        },
+        "amenities": {
+          "type": "array",
+          "description": "A list of amenities available at this accommodation (e.g., 'WiFi', 'Swimming Pool').",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "tripId",
+        "nightNumber",
+        "hotelName"
+      ]
+    },
+    "TripBooking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripBooking",
+      "type": "object",
+      "description": "Represents a confirmed or pending booking for a weekend group trip.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripBooking entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who made the booking. (Relationship: UserProfile 1:N TripBooking)"
+        },
+        "tripId": {
+          "type": "string",
+          "description": "Reference to the Trip that is being booked. (Relationship: Trip 1:N TripBooking)"
+        },
+        "numberOfTravelers": {
+          "type": "number",
+          "description": "The total number of travelers included in this booking."
+        },
+        "selectedAccommodationPreference": {
+          "type": "string",
+          "description": "The accommodation preference chosen for the booking (e.g., 'Shared Room', 'Private Room')."
+        },
+        "bookingReferenceNumber": {
+          "type": "string",
+          "description": "A unique alphanumeric reference number for the booking."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the trip booking.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount paid or to be paid for the booking."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the total amount (e.g., 'INR')."
+        },
+        "bookingDate": {
+          "type": "string",
+          "description": "The date and time when the booking was made.",
+          "format": "date-time"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "The status of the payment for the booking.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gstAmount": {
+          "type": "number",
+          "description": "The Goods and Services Tax amount (18%) applied to the booking."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "tripId",
+        "numberOfTravelers",
+        "selectedAccommodationPreference",
+        "bookingReferenceNumber",
+        "status",
+        "totalAmount",
+        "currency",
+        "bookingDate",
+        "paymentStatus",
+        "gstAmount"
+      ]
+    },
+    "TripBookingTraveler": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripBookingTraveler",
+      "type": "object",
+      "description": "Details for an individual traveler included in a trip booking (excluding the primary user).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripBookingTraveler entity."
+        },
+        "tripBookingId": {
+          "type": "string",
+          "description": "Reference to the TripBooking this traveler is part of. (Relationship: TripBooking 1:N TripBookingTraveler)"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the additional traveler."
+        },
+        "age": {
+          "type": "number",
+          "description": "The age of the additional traveler."
+        },
+        "gender": {
+          "type": "string",
+          "description": "The gender of the additional traveler."
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "description": "Name of the emergency contact for this traveler."
+        },
+        "emergencyContactRelationship": {
+          "type": "string",
+          "description": "Relationship of the emergency contact to this traveler."
+        },
+        "emergencyContactPhoneNumber": {
+          "type": "string",
+          "description": "Phone number of the emergency contact for this traveler."
+        },
+        "dietaryPreferences": {
+          "type": "array",
+          "description": "A list of dietary preferences or restrictions for this traveler (e.g., 'Vegan', 'No Gluten').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "medicalConditions": {
+          "type": "string",
+          "description": "Any medical conditions or considerations for this traveler."
+        },
+        "specialRequirements": {
+          "type": "string",
+          "description": "Any special requirements for this traveler (e.g., 'wheelchair access')."
+        }
+      },
+      "required": [
+        "id",
+        "tripBookingId",
+        "fullName",
+        "age",
+        "gender"
+      ]
+    },
+    "TripBookingAddOn": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripBookingAddOn",
+      "type": "object",
+      "description": "Represents a specific add-on chosen for a weekend group trip booking.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripBookingAddOn entity."
+        },
+        "tripBookingId": {
+          "type": "string",
+          "description": "Reference to the TripBooking this add-on belongs to. (Relationship: TripBooking 1:N TripBookingAddOn)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the add-on (e.g., 'Travel Insurance', 'Airport Pickup')."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the add-on."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of the add-on selected."
+        },
+        "cost": {
+          "type": "number",
+          "description": "The total cost for this specific add-on item in the booking."
+        }
+      },
+      "required": [
+        "id",
+        "tripBookingId",
+        "name",
+        "price",
+        "quantity",
+        "cost"
+      ]
+    },
+    "GroupChat": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GroupChat",
+      "type": "object",
+      "description": "Represents a dedicated group chat for participants of a specific trip.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GroupChat entity."
+        },
+        "tripId": {
+          "type": "string",
+          "description": "Reference to the Trip this group chat is associated with. (Relationship: Trip 1:N GroupChat)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the group chat (e.g., 'Goa Trip Oct 2024')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time when the group chat was created.",
+          "format": "date-time"
+        },
+        "lastActivityAt": {
+          "type": "string",
+          "description": "The date and time of the last message or activity in the chat.",
+          "format": "date-time"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "References to UserProfile entities who are participants in this group chat. (Relationship: UserProfile N:N GroupChat)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "tripId",
+        "name",
+        "createdAt",
+        "participantIds"
+      ]
+    },
+    "ChatMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatMessage",
+      "type": "object",
+      "description": "Represents a single message within a group chat.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ChatMessage entity."
+        },
+        "chatId": {
+          "type": "string",
+          "description": "Reference to the GroupChat this message belongs to. (Relationship: GroupChat 1:N ChatMessage)"
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who sent the message. (Relationship: UserProfile 1:N ChatMessage)"
+        },
+        "messageText": {
+          "type": "string",
+          "description": "The textual content of the message."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "URL to media content attached to the message (e.g., image, video).",
+          "format": "uri"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude of the location shared in the message, if applicable."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude of the location shared in the message, if applicable."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The date and time when the message was sent.",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of message content (e.g., 'text', 'image', 'location', 'poll', 'file').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "replyToMessageId": {
+          "type": "string",
+          "description": "Reference to another ChatMessage this message is a reply to, enabling threaded conversations. (Relationship: ChatMessage 1:N ChatMessage)"
+        }
+      },
+      "required": [
+        "id",
+        "chatId",
+        "senderId",
+        "timestamp",
+        "type"
+      ]
+    },
+    "Review": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Review",
+      "type": "object",
+      "description": "Represents a user-generated review and rating for various entities in the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Review entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who wrote the review. (Relationship: UserProfile 1:N Review)"
+        },
+        "rating": {
+          "type": "number",
+          "description": "The rating given (e.g., 1-5 stars)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "The text content of the review."
+        },
+        "reviewDate": {
+          "type": "string",
+          "description": "The date and time when the review was submitted.",
+          "format": "date-time"
+        },
+        "photoUrls": {
+          "type": "array",
+          "description": "URLs to photos uploaded by the reviewer.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "entityType": {
+          "type": "string",
+          "description": "The type of entity being reviewed (e.g., 'Bike', 'RetreatCenter', 'Trip').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "entityId": {
+          "type": "string",
+          "description": "Reference to the specific entity being reviewed."
+        },
+        "serviceQualityRating": {
+          "type": "number",
+          "description": "An optional specific rating for service quality (e.g., for bike rentals)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "rating",
+        "reviewDate",
+        "entityType",
+        "entityId"
+      ]
+    },
+    "Notification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Notification",
+      "type": "object",
+      "description": "Represents a notification sent to a user within the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Notification entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who is the recipient of the notification. (Relationship: UserProfile 1:N Notification)"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of notification (e.g., 'BookingConfirmation', 'EventReminder', 'ChatUpdate')."
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the notification message."
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates if the user has read the notification."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time when the notification was created.",
+          "format": "date-time"
+        },
+        "targetUrl": {
+          "type": "string",
+          "description": "An optional URL within the app that the notification should navigate to when tapped.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "message",
+        "isRead",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information, uniquely identified by the authenticated user's ID. This document is directly owned by the user."
+        }
+      },
+      {
+        "path": "/locations/{locationId}",
+        "definition": {
+          "entityName": "Location",
+          "schema": {
+            "$ref": "#/backend/entities/Location"
+          },
+          "description": "A global collection of geographical locations used across the application for events, bike pickups, etc.",
+          "params": [
+            {
+              "name": "locationId",
+              "description": "Unique identifier for the location."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bikes/{bikeId}",
+        "definition": {
+          "entityName": "Bike",
+          "schema": {
+            "$ref": "#/backend/entities/Bike"
+          },
+          "description": "A global collection of electric bikes available for rental. Publicly accessible for browsing.",
+          "params": [
+            {
+              "name": "bikeId",
+              "description": "Unique identifier for the bike."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bikeAddOns/{bikeAddOnId}",
+        "definition": {
+          "entityName": "BikeAddOn",
+          "schema": {
+            "$ref": "#/backend/entities/BikeAddOn"
+          },
+          "description": "A global collection of optional accessories and services for bike rentals. Publicly accessible.",
+          "params": [
+            {
+              "name": "bikeAddOnId",
+              "description": "Unique identifier for the bike add-on."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/bikeBookings/{bikeBookingId}",
+        "definition": {
+          "entityName": "BikeBooking",
+          "schema": {
+            "$ref": "#/backend/entities/BikeBooking"
+          },
+          "description": "User-specific bookings for electric bikes. Documents contain the 'userId' field for direct ownership by the authenticated user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns this booking."
+            },
+            {
+              "name": "bikeBookingId",
+              "description": "Unique identifier for the bike booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/bikeBookings/{bikeBookingId}/addOns/{bikeBookingAddOnId}",
+        "definition": {
+          "entityName": "BikeBookingAddOn",
+          "schema": {
+            "$ref": "#/backend/entities/BikeBookingAddOn"
+          },
+          "description": "Specific add-ons chosen for a user's bike rental booking. Includes a denormalized 'userId' from the parent 'BikeBooking' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns the parent booking, denormalized for authorization."
+            },
+            {
+              "name": "bikeBookingId",
+              "description": "Unique identifier for the parent bike booking."
+            },
+            {
+              "name": "bikeBookingAddOnId",
+              "description": "Unique identifier for the specific bike booking add-on."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/eventCategories/{eventCategoryId}",
+        "definition": {
+          "entityName": "EventCategory",
+          "schema": {
+            "$ref": "#/backend/entities/EventCategory"
+          },
+          "description": "A global collection of categories for events. Publicly accessible.",
+          "params": [
+            {
+              "name": "eventCategoryId",
+              "description": "Unique identifier for the event category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/events/{eventId}",
+        "definition": {
+          "entityName": "Event",
+          "schema": {
+            "$ref": "#/backend/entities/Event"
+          },
+          "description": "A global collection of public events. Publicly accessible for browsing.",
+          "params": [
+            {
+              "name": "eventId",
+              "description": "Unique identifier for the event."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/events/{eventId}/schedules/{eventScheduleId}",
+        "definition": {
+          "entityName": "EventSchedule",
+          "schema": {
+            "$ref": "#/backend/entities/EventSchedule"
+          },
+          "description": "Specific sessions or parts of an event's schedule. Publicly accessible.",
+          "params": [
+            {
+              "name": "eventId",
+              "description": "Unique identifier for the parent event."
+            },
+            {
+              "name": "eventScheduleId",
+              "description": "Unique identifier for the event schedule item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/events/{eventId}/speakers/{eventSpeakerId}",
+        "definition": {
+          "entityName": "EventSpeaker",
+          "schema": {
+            "$ref": "#/backend/entities/EventSpeaker"
+          },
+          "description": "Speakers or performers associated with an event. Publicly accessible.",
+          "params": [
+            {
+              "name": "eventId",
+              "description": "Unique identifier for the parent event."
+            },
+            {
+              "name": "eventSpeakerId",
+              "description": "Unique identifier for the event speaker."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/events/{eventId}/ticketTypes/{eventTicketTypeId}",
+        "definition": {
+          "entityName": "EventTicketType",
+          "schema": {
+            "$ref": "#/backend/entities/EventTicketType"
+          },
+          "description": "Different ticket types available for an event. Publicly accessible.",
+          "params": [
+            {
+              "name": "eventId",
+              "description": "Unique identifier for the parent event."
+            },
+            {
+              "name": "eventTicketTypeId",
+              "description": "Unique identifier for the event ticket type."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/itineraryItems/{itineraryItemId}",
+        "definition": {
+          "entityName": "ItineraryItem",
+          "schema": {
+            "$ref": "#/backend/entities/ItineraryItem"
+          },
+          "description": "User-specific events or activities added to a personalized itinerary. Documents contain the 'userId' field for direct ownership by the authenticated user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns this itinerary item."
+            },
+            {
+              "name": "itineraryItemId",
+              "description": "Unique identifier for the itinerary item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatTypes/{retreatTypeId}",
+        "definition": {
+          "entityName": "RetreatType",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatType"
+          },
+          "description": "A global collection defining different styles or focus areas for yoga retreats. Publicly accessible.",
+          "params": [
+            {
+              "name": "retreatTypeId",
+              "description": "Unique identifier for the retreat type."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatAmenities/{retreatAmenityId}",
+        "definition": {
+          "entityName": "RetreatAmenity",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatAmenity"
+          },
+          "description": "A global collection defining amenities offered by retreat centers. Publicly accessible.",
+          "params": [
+            {
+              "name": "retreatAmenityId",
+              "description": "Unique identifier for the retreat amenity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatCenters/{retreatCenterId}",
+        "definition": {
+          "entityName": "RetreatCenter",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatCenter"
+          },
+          "description": "A global collection of yoga retreat centers. Publicly accessible for browsing.",
+          "params": [
+            {
+              "name": "retreatCenterId",
+              "description": "Unique identifier for the retreat center."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatCenters/{retreatCenterId}/programs/{retreatProgramId}",
+        "definition": {
+          "entityName": "RetreatProgram",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatProgram"
+          },
+          "description": "Specific programs or packages offered by a retreat center. Publicly accessible.",
+          "params": [
+            {
+              "name": "retreatCenterId",
+              "description": "Unique identifier for the parent retreat center."
+            },
+            {
+              "name": "retreatProgramId",
+              "description": "Unique identifier for the retreat program."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatCenters/{retreatCenterId}/accommodationTypes/{retreatAccommodationTypeId}",
+        "definition": {
+          "entityName": "RetreatAccommodationType",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatAccommodationType"
+          },
+          "description": "Various accommodation options available within a retreat center. Publicly accessible.",
+          "params": [
+            {
+              "name": "retreatCenterId",
+              "description": "Unique identifier for the parent retreat center."
+            },
+            {
+              "name": "retreatAccommodationTypeId",
+              "description": "Unique identifier for the retreat accommodation type."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatCenters/{retreatCenterId}/teachers/{retreatTeacherId}",
+        "definition": {
+          "entityName": "RetreatTeacher",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatTeacher"
+          },
+          "description": "Yoga instructors or teachers at a retreat center. Publicly accessible.",
+          "params": [
+            {
+              "name": "retreatCenterId",
+              "description": "Unique identifier for the parent retreat center."
+            },
+            {
+              "name": "retreatTeacherId",
+              "description": "Unique identifier for the retreat teacher."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatCenters/{retreatCenterId}/addOns/{retreatAddOnId}",
+        "definition": {
+          "entityName": "RetreatAddOn",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatAddOn"
+          },
+          "description": "Optional services or items that can be added to a yoga retreat booking. Publicly accessible.",
+          "params": [
+            {
+              "name": "retreatCenterId",
+              "description": "Unique identifier for the parent retreat center."
+            },
+            {
+              "name": "retreatAddOnId",
+              "description": "Unique identifier for the retreat add-on."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/retreatBookings/{retreatBookingId}",
+        "definition": {
+          "entityName": "RetreatBooking",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatBooking"
+          },
+          "description": "User-specific bookings for yoga retreat programs. Documents contain the 'userId' field for direct ownership by the authenticated user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns this booking."
+            },
+            {
+              "name": "retreatBookingId",
+              "description": "Unique identifier for the retreat booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/retreatBookings/{retreatBookingId}/guests/{retreatBookingGuestId}",
+        "definition": {
+          "entityName": "RetreatBookingGuest",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatBookingGuest"
+          },
+          "description": "Details for additional guests within a user's yoga retreat booking. Includes a denormalized 'userId' from the parent 'RetreatBooking' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns the parent booking, denormalized for authorization."
+            },
+            {
+              "name": "retreatBookingId",
+              "description": "Unique identifier for the parent retreat booking."
+            },
+            {
+              "name": "retreatBookingGuestId",
+              "description": "Unique identifier for the retreat booking guest."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/retreatBookings/{retreatBookingId}/addOns/{retreatBookingAddOnId}",
+        "definition": {
+          "entityName": "RetreatBookingAddOn",
+          "schema": {
+            "$ref": "#/backend/entities/RetreatBookingAddOn"
+          },
+          "description": "Specific add-ons chosen for a user's yoga retreat booking. Includes a denormalized 'userId' from the parent 'RetreatBooking' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns the parent booking, denormalized for authorization."
+            },
+            {
+              "name": "retreatBookingId",
+              "description": "Unique identifier for the parent retreat booking."
+            },
+            {
+              "name": "retreatBookingAddOnId",
+              "description": "Unique identifier for the retreat booking add-on."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tripDestinationTypes/{tripDestinationTypeId}",
+        "definition": {
+          "entityName": "TripDestinationType",
+          "schema": {
+            "$ref": "#/backend/entities/TripDestinationType"
+          },
+          "description": "A global collection defining categories for trip destinations. Publicly accessible.",
+          "params": [
+            {
+              "name": "tripDestinationTypeId",
+              "description": "Unique identifier for the trip destination type."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tripActivityTypes/{tripActivityTypeId}",
+        "definition": {
+          "entityName": "TripActivityType",
+          "schema": {
+            "$ref": "#/backend/entities/TripActivityType"
+          },
+          "description": "A global collection defining categories for activities available on trips. Publicly accessible.",
+          "params": [
+            {
+              "name": "tripActivityTypeId",
+              "description": "Unique identifier for the trip activity type."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tripLeaders/{tripLeaderId}",
+        "definition": {
+          "entityName": "TripLeader",
+          "schema": {
+            "$ref": "#/backend/entities/TripLeader"
+          },
+          "description": "A global collection representing individuals leading weekend group trips. Publicly accessible.",
+          "params": [
+            {
+              "name": "tripLeaderId",
+              "description": "Unique identifier for the trip leader."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trips/{tripId}",
+        "definition": {
+          "entityName": "Trip",
+          "schema": {
+            "$ref": "#/backend/entities/Trip"
+          },
+          "description": "A global collection of weekend group trips available for booking. Publicly accessible for browsing.",
+          "params": [
+            {
+              "name": "tripId",
+              "description": "Unique identifier for the trip."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trips/{tripId}/itineraryDays/{tripItineraryDayId}",
+        "definition": {
+          "entityName": "TripItineraryDay",
+          "schema": {
+            "$ref": "#/backend/entities/TripItineraryDay"
+          },
+          "description": "Details the schedule and activities for a single day of a group trip. Publicly accessible.",
+          "params": [
+            {
+              "name": "tripId",
+              "description": "Unique identifier for the parent trip."
+            },
+            {
+              "name": "tripItineraryDayId",
+              "description": "Unique identifier for the trip itinerary day."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trips/{tripId}/accommodations/{tripAccommodationId}",
+        "definition": {
+          "entityName": "TripAccommodation",
+          "schema": {
+            "$ref": "#/backend/entities/TripAccommodation"
+          },
+          "description": "Details the accommodation arrangements for a specific night during a group trip. Publicly accessible.",
+          "params": [
+            {
+              "name": "tripId",
+              "description": "Unique identifier for the parent trip."
+            },
+            {
+              "name": "tripAccommodationId",
+              "description": "Unique identifier for the trip accommodation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/tripBookings/{tripBookingId}",
+        "definition": {
+          "entityName": "TripBooking",
+          "schema": {
+            "$ref": "#/backend/entities/TripBooking"
+          },
+          "description": "User-specific bookings for weekend group trips. Documents contain the 'userId' field for direct ownership by the authenticated user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns this booking."
+            },
+            {
+              "name": "tripBookingId",
+              "description": "Unique identifier for the trip booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/tripBookings/{tripBookingId}/travelers/{tripBookingTravelerId}",
+        "definition": {
+          "entityName": "TripBookingTraveler",
+          "schema": {
+            "$ref": "#/backend/entities/TripBookingTraveler"
+          },
+          "description": "Details for individual travelers within a user's trip booking. Includes a denormalized 'userId' from the parent 'TripBooking' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns the parent booking, denormalized for authorization."
+            },
+            {
+              "name": "tripBookingId",
+              "description": "Unique identifier for the parent trip booking."
+            },
+            {
+              "name": "tripBookingTravelerId",
+              "description": "Unique identifier for the trip booking traveler."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/tripBookings/{tripBookingId}/addOns/{tripBookingAddOnId}",
+        "definition": {
+          "entityName": "TripBookingAddOn",
+          "schema": {
+            "$ref": "#/backend/entities/TripBookingAddOn"
+          },
+          "description": "Specific add-ons chosen for a user's trip booking. Includes a denormalized 'userId' from the parent 'TripBooking' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns the parent booking, denormalized for authorization."
+            },
+            {
+              "name": "tripBookingId",
+              "description": "Unique identifier for the parent trip booking."
+            },
+            {
+              "name": "tripBookingAddOnId",
+              "description": "Unique identifier for the trip booking add-on."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trips/{tripId}/groupChats/{groupChatId}",
+        "definition": {
+          "entityName": "GroupChat",
+          "schema": {
+            "$ref": "#/backend/entities/GroupChat"
+          },
+          "description": "Dedicated group chats for participants of a specific trip. Documents contain a 'participantIds' array listing all member UIDs for access control. The 'tripId' from the path is also present in the document.",
+          "params": [
+            {
+              "name": "tripId",
+              "description": "Unique identifier for the parent trip this chat is associated with."
+            },
+            {
+              "name": "groupChatId",
+              "description": "Unique identifier for the group chat."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trips/{tripId}/groupChats/{groupChatId}/messages/{chatMessageId}",
+        "definition": {
+          "entityName": "ChatMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ChatMessage"
+          },
+          "description": "Individual messages within a group chat. Includes denormalized 'tripId' and 'participantIds' array from the parent 'GroupChat' document for authorization independence, allowing direct message access checks without fetching the parent chat document.",
+          "params": [
+            {
+              "name": "tripId",
+              "description": "The ID of the parent trip, denormalized for authorization."
+            },
+            {
+              "name": "groupChatId",
+              "description": "Unique identifier for the parent group chat."
+            },
+            {
+              "name": "chatMessageId",
+              "description": "Unique identifier for the chat message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bikes/{bikeId}/reviews/{reviewId}",
+        "definition": {
+          "entityName": "Review",
+          "schema": {
+            "$ref": "#/backend/entities/Review"
+          },
+          "description": "User-generated reviews for specific bikes. Includes a denormalized 'userId' (of the reviewer) for authorization independence.",
+          "params": [
+            {
+              "name": "bikeId",
+              "description": "Unique identifier for the parent bike being reviewed."
+            },
+            {
+              "name": "reviewId",
+              "description": "Unique identifier for the review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/retreatCenters/{retreatCenterId}/reviews/{reviewId}",
+        "definition": {
+          "entityName": "Review",
+          "schema": {
+            "$ref": "#/backend/entities/Review"
+          },
+          "description": "User-generated reviews for specific retreat centers. Includes a denormalized 'userId' (of the reviewer) for authorization independence.",
+          "params": [
+            {
+              "name": "retreatCenterId",
+              "description": "Unique identifier for the parent retreat center being reviewed."
+            },
+            {
+              "name": "reviewId",
+              "description": "Unique identifier for the review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trips/{tripId}/reviews/{reviewId}",
+        "definition": {
+          "entityName": "Review",
+          "schema": {
+            "$ref": "#/backend/entities/Review"
+          },
+          "description": "User-generated reviews for specific trips. Includes a denormalized 'userId' (of the reviewer) for authorization independence.",
+          "params": [
+            {
+              "name": "tripId",
+              "description": "Unique identifier for the parent trip being reviewed."
+            },
+            {
+              "name": "reviewId",
+              "description": "Unique identifier for the review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/notifications/{notificationId}",
+        "definition": {
+          "entityName": "Notification",
+          "schema": {
+            "$ref": "#/backend/entities/Notification"
+          },
+          "description": "User-specific notifications. Documents contain the 'userId' field for direct ownership by the authenticated user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who is the recipient of this notification."
+            },
+            {
+              "name": "notificationId",
+              "description": "Unique identifier for the notification."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for Wanderlust Explorer is designed with a strong emphasis on Authorization Independence, Structural Segregation, and clear Access Modeling, in strict adherence to the provided core design principles.\n\n**Authorization Independence (CRITICAL):** To completely avoid `get()` calls in security rules, which can complicate atomic operations and debugging, authorization-critical parent attributes are denormalized into child documents. For instance, user-owned bookings (`BikeBooking`, `RetreatBooking`, `TripBooking`) are structured under `/users/{userId}/...`. All subcollections of these bookings (e.g., `BikeBookingAddOn`, `RetreatBookingGuest`, `TripBookingTraveler`) will include the `userId` of the primary booker, allowing their access rules to be evaluated solely based on the document itself (`request.auth.uid == resource.data.userId`). Similarly, for collaborative data like `GroupChat` and `ChatMessage`, the `participantIds` list from the `GroupChat` document is denormalized into each `ChatMessage` document. This enables `ChatMessage` read/write rules to verify membership directly from the message document without needing to fetch the parent `GroupChat` document. This strict denormalization strategy ensures that even `list` operations for user-specific data or collaborative content (like chat messages) can be secured without complex `get()` calls or filters being implicitly applied by rules.\n\n**Structural Segregation (Homogeneous Security Posture):** Data is segregated into distinct collections based on its security requirements. Publicly browsable entities (e.g., `Bikes`, `Events`, `RetreatCenters`, `Trips`, `Locations`, `EventCategories`) reside in top-level collections with broad read access. User-specific and private data (e.g., `UserProfile`, `BikeBookings`, `ItineraryItems`, `Notifications`) are nested under `/users/{userId}` to enforce strong user ownership and privacy, simplifying rules like `allow read, write: if request.auth.uid == userId;`. Reviews, being user-generated content for public entities, are implemented as subcollections under the respective public entity (e.g., `/bikes/{bikeId}/reviews/{reviewId}`). This allows for public readability of reviews while ensuring only the original `userId` can modify or delete their review, again, through denormalization of the `userId` within the `Review` document itself.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure `list` operations by making security intent explicit through its hierarchy and denormalized fields. Public collections allow unrestricted `list` and `get` operations for all authenticated users (or public). User-owned collections inherently support `list` operations restricted to the `request.auth.uid` by virtue of their path (`/users/{userId}/...`). For group chats, denormalizing `participantIds` into each `ChatMessage` document allows a user to `list` messages in a chat if their `uid` is present in the `participantIds` array of the message, without needing the rules engine to filter results or perform `get()` calls on parent documents. This design ensures that clients only ever query for data they are explicitly authorized to access, minimizing the risk of data leakage due to misconfigured or complex security rules."
+  }
+}
