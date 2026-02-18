@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { User, Mail, Phone, ShieldCheck, MapPin, History, Heart, Settings, Camera, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";

@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { Bike, Calendar, Leaf, Users, ChevronRight, Sparkles, Map } from "lucide-react";
@@ -52,7 +53,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[650px] w-full flex items-center justify-center overflow-hidden">
         <Image
-          src={HERO_IMAGE.imageUrl}
+          src={HERO_IMAGE.imageUrl || "https://picsum.photos/seed/explore/1200/600"}
           alt="Adventure Background"
           fill
           className="object-cover brightness-[0.7] scale-105"
@@ -89,7 +90,7 @@ export default function Home() {
               <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-500 border-none rounded-3xl bg-white shadow-xl">
                 <div className="relative h-56 w-full overflow-hidden">
                   <Image 
-                    src={cat.image} 
+                    src={cat.image || "https://picsum.photos/seed/placeholder/600/400"} 
                     alt={cat.title} 
                     fill 
                     className="object-cover group-hover:scale-110 transition-transform duration-700" 
